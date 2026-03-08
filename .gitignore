@@ -1,0 +1,8 @@
+.venv/
+*.pyc
+AHSP_design/
+__MACOSX/
+AF3Score*
+flowpacker-main/
+logs_train/
+*.ckpt

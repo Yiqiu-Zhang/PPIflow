@@ -52,10 +52,10 @@ for pdb_path in "${pdb_files[@]}"; do
     echo "Log Path:          $log_path"
 
     # Run XML update script
-    /lustre/grp/cmclab/qinxy/new_miniconda3/envs/py39/bin/python "$WD/codes/update_xml.py" --pdb_path "$pdb_abs"
+    python "$WD/codes/update_xml.py" --pdb_path "$pdb_abs"
 
     # Submit SLURM job
-    sbatch "$WD/codes/per-residue-energy_submit.sh" \
+    bash "$WD/codes/per-residue-energy_submit.sh" \
         "update.xml" "$pdb_abs" "$out_path"
 
     popd >/dev/null

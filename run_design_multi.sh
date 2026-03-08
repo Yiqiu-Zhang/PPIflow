@@ -1,0 +1,13 @@
+python multi_gpu_sample.py --script sample_antibody_nanobody.py \
+    --gpus 0,1,2,3,4,5,6,7 \
+    --antigen_pdb /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/Chain_A.pdb \
+    --framework_pdb /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/nanobody_framework.pdb \
+    --antigen_chain A \
+    --heavy_chain C \
+    --specified_hotspots "A25,A28,A29,A30,A31,A58,A59" \
+    --cdr_length "CDRH1,6-8,CDRH2,4-6,CDRH3,11-15" \
+    --samples_per_target 40000 \
+    --config configs/inference_nanobody.yaml \
+    --model_weights /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/nanobody.ckpt \
+    --output_dir /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/PPIflow \
+    --name AHSP_design \

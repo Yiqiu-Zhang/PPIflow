@@ -7,6 +7,7 @@
 
 
 
-/lustre/grp/cmclab/share/anaconda3/envs/jaxaf2/bin/python demo_scripts/flowpacker_af3score/4.2_prepare_pdb2jax.py \
+python demo_scripts/flowpacker_af3score/4.2_prepare_pdb2jax.py \
       --pdb_folder $1 \
-      --output_folder $2 
+      --output_folder $2 \
+      --num_workers 1

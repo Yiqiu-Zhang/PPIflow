@@ -19,9 +19,9 @@ buckets=$(basename "$batch_json_dir" | grep -oE '[0-9]+$')
 
 echo "Running on: $batch_json_dir  $batch_h5_dir  $buckets -> $output_dir" 
 
-/lustre/grp/cmclab/share/wangd/env/alphafold3/bin/python /lustre/grp/cmclab/share/wuxy/af3score/scripts/af3score-boost-efficiency/run_af3score.py \
-  --db_dir=/lustre/grp/cmclab/share/wangd/af3_data \
-  --model_dir=/lustre/grp/cmclab/share/chenmc/Alphafold3params \
+python /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AF3Score-main/scripts/af3score-boost-efficiency/run_af3score.py \
+  --db_dir=/cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/public/af3_public_databases \
+  --model_dir=/cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/public/af3_models \
   --batch_json_dir="$batch_json_dir" \
   --batch_h5_dir="$batch_h5_dir" \
   --output_dir="$output_dir" \

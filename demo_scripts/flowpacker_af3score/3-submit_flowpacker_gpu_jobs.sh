@@ -7,7 +7,7 @@
 echo "========== Job started at: $(date) =========="
 start_time=$(date +%s)
 
-/lustre/grp/cmclab/share/wuxy/anaconda/envs/flowpacker/bin/python demo_scripts/flowpacker_af3score/sampler_pdb_pipe.py $1  --save_dir $2 --use_gt_masks True --csv_file $3
+python flowpacker-main/sampler_pdb_pipe.py $1  --save_dir $2 --use_gt_masks True --csv_file $3
 
 
 

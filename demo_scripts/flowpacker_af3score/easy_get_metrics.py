@@ -7,34 +7,53 @@ from tqdm import tqdm
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
-def process_single_summary(summary_path, description):
+def process_single_summary(args):
+    summary_path, description, chain_ids = args
     if not summary_path.exists():
-        return {"description": description, "iptm": None, "ptm_A": None, "status": "missing"}
+        result = {"description": description, "iptm": None, "ranking_score": None, "status": "missing"}
+        for chain_id in chain_ids:
+            result[f'ptm_{chain_id}'] = None
+        return result
 
     try:
         with open(summary_path, "rb") as f:
             summary = orjson.loads(f.read())
 
         iptm = summary.get("iptm", None)
+        ranking_score = summary.get("ranking_score", None)
         chain_ptm = summary.get("chain_ptm", [])
-        if not isinstance(chain_ptm, list):
-            chain_ptm = []
 
-        return {
+        result = {
             "description": description,
             "iptm": iptm,
-            "ptm_A": chain_ptm[0] if chain_ptm else None,
+            "ranking_score": ranking_score,
             "status": "ok"
         }
+        for i, chain_id in enumerate(chain_ids):
+            result[f'ptm_{chain_id}'] = chain_ptm[i] if i < len(chain_ptm) else None
+        return result
     except Exception as e:
-        return {"description": description, "iptm": None, "ptm_A": None, "status": f"error: {e}"}
+        result = {"description": description, "iptm": None, "ranking_score": None, "status": f"error: {e}"}
+        for chain_id in chain_ids:
+            result[f'ptm_{chain_id}'] = None
+        return result
 
 
 def extract_summary_metrics(base_dir, sample_dir="seed-10_sample-0",
                             num_workers=64, batch_size=10000,
                             save_csv="results.csv", resume=False):
+    seq_csv_path = Path(base_dir).parent / "single_seq.csv"
+    if not seq_csv_path.exists():
+        print(f"⚠️  Warning: Cannot find {seq_csv_path}. Will only report ptm for first chain as 'ptm_A'.")
+        chain_ids = ['A']
+    else:
+        df_seq = pd.read_csv(seq_csv_path)
+        chain_cols = sorted([c for c in df_seq.columns if c.startswith('chain_') and c.endswith('_seq')])
+        chain_ids = [c.split('_')[1] for c in chain_cols]
+        print(f"ℹ️  Detected chains from {seq_csv_path.name}: {chain_ids}. PTM scores will be extracted for these.")
+
     descriptions = [d for d in os.listdir(base_dir) if (Path(base_dir) / d).is_dir()]
-    paths = [(Path(base_dir) / d / sample_dir / "summary_confidences.json", d) for d in descriptions]
+    paths = [(Path(base_dir) / d / sample_dir / "summary_confidences.json", d, chain_ids) for d in descriptions]
 
     processed = set()
     if resume and Path(save_csv).exists():
@@ -53,7 +72,7 @@ def extract_summary_metrics(base_dir, sample_dir="seed-10_sample-0",
     total = len(paths)
     for i in range(0, total, batch_size):
         batch = paths[i:i+batch_size]
-        batch = [(p, d) for p, d in batch if d not in processed]
+        batch = [b for b in batch if b[1] not in processed]
         if not batch:
             print(f"✅ 跳过批次 {i//batch_size+1}（已处理过）")
             continue
@@ -62,7 +81,7 @@ def extract_summary_metrics(base_dir, sample_dir="seed-10_sample-0",
 
         results = []
         with ThreadPoolExecutor(max_workers=num_workers) as executor:
-            futures = {executor.submit(process_single_summary, p, d): d for p, d in batch}
+            futures = {executor.submit(process_single_summary, task_args): task_args[1] for task_args in batch}
             for j, fut in enumerate(tqdm(as_completed(futures), total=len(batch), desc=f"Batch {i//batch_size+1}")):
                 res = fut.result()
                 results.append(res)

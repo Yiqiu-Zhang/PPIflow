@@ -6,8 +6,7 @@
 #SBATCH --job-name=abmpnn
 #SBATCH --output=logs/%x-%j.out
 
-# 设置环境
-source /lustre/grp/cmclab/share/anaconda3/etc/profile.d/conda.sh
+conda deactivate
 conda activate mlfold
 
 # 运行参数
@@ -15,8 +14,8 @@ ABMPNN_CHECKPOINT="ProteinMPNN/model_weights/"
 FOLDER_WITH_PDBS=$1
 OUTPUT_DIR=$2
 POSITION_FIXED=$3
-CHAINS_TO_DESIGN="A"
-NUM_SEQ_PER_TARGET=8
+CHAINS_TO_DESIGN="C"
+NUM_SEQ_PER_TARGET=20
 SAMPLING_TEMP=0.5
 
 python ProteinMPNN/protein_mpnn_run.py \

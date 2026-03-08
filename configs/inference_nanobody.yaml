@@ -30,7 +30,7 @@ experiment:
   debug: false
   novo_embedding_layers: false
   seed: 123
-  num_devices: 1
+  num_devices: 8
   warm_start: null
   warm_start_cfg_override: false
   wandb:

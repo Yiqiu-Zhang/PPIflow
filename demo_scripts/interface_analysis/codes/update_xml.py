@@ -44,6 +44,6 @@ if __name__ == "__main__":
 
     chains = parse_pdb(args.pdb_path)
 
-    xml_template = '/lustre/grp/cmclab/qinxy/script/interface_analysis/codes/native.xml'
+    xml_template = '/cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/demo_scripts/interface_analysis/codes/native.xml'
     output_xml = 'update.xml'
     update_native_xml(xml_template, chains, output_xml)

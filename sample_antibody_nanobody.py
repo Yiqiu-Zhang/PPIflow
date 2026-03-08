@@ -14,6 +14,7 @@ from Bio import PDB
 from typing import Dict, Any, List, Optional
 import argparse
 from omegaconf import OmegaConf
+import torch
 
 
 from experiments.inference_antibody import Experiment
@@ -391,6 +392,36 @@ def process_file(
     print(f"complex_feats: {complex_feats.keys()}")
     du.write_pkl(processed_path, complex_feats)
 
+    # Generate fixed_positions string
+    fixed_pos_per_chain = []
+    global_idx = 0
+
+    ab_chains = [input_info["heavy_chain"].upper()]
+    if input_info.get("light_chain"):
+        ab_chains.append(input_info["light_chain"].upper())
+
+    for chain in structure.get_chains():
+        aa_res_nums = [res.get_id()[1] for res in chain if PDB.is_aa(res, standard=True)]
+        if not aa_res_nums:
+            global_idx += len(list(chain))
+            if chain.id.upper() in ab_chains:
+                fixed_pos_per_chain.append("")
+            continue
+        min_resn = min(aa_res_nums)
+        chain_fixed_indices = []
+        for res in chain:
+            # Check if residue is fixed (mask == 0)
+            is_fixed = (cdr_mask[global_idx] == 0)
+            if PDB.is_aa(res, standard=True):
+                if is_fixed and chain.id.upper() in ab_chains:
+                    res_num = res.get_id()[1]
+                    idx = res_num - min_resn + 1
+                    chain_fixed_indices.append(str(idx))
+            global_idx += 1
+        if chain.id.upper() in ab_chains:
+            fixed_pos_per_chain.append(" ".join(chain_fixed_indices))
+    metadata["fixed_positions"] = "-".join(fixed_pos_per_chain) + "-"
+
     if os.path.exists(antibody_file_path):
         os.remove(antibody_file_path)
     if os.path.exists(merged_filepath):
@@ -402,6 +433,12 @@ def process_file(
 def preprocess_csv_and_pkl(args, output_dir: str) -> str:
     """Process PDB files and generate pkl and metadata CSV."""
     csv_path = os.path.join(output_dir, f"{args.name}_input.csv")
+    fp_csv_path = os.path.join(output_dir, f"{args.name}_fixed_positions.csv")
+
+    if os.path.exists(csv_path):
+        os.remove(csv_path)
+    if os.path.exists(fp_csv_path):
+        os.remove(fp_csv_path)
 
     input_info = {
         "antigen_pdb": args.antigen_pdb,
@@ -423,6 +460,13 @@ def preprocess_csv_and_pkl(args, output_dir: str) -> str:
         metadata_df = pd.DataFrame([metadata])
         header = False if sample_id > 0 else True
         metadata_df.to_csv(csv_path, index=False, mode="a", header=header)
+
+        # Write fixed_positions.csv
+        fp_df = pd.DataFrame([{
+            "pdb_name": metadata["pdb_name"],
+            "motif_index": metadata["fixed_positions"]
+        }])
+        fp_df.to_csv(fp_csv_path, index=False, mode="a", header=header)
 
     return csv_path
 
@@ -561,12 +605,20 @@ def get_parser():
     parser.add_argument(
         "--name", type=str, default="test_target", help="Test target name"
     )
+    parser.add_argument("--seed", type=int, default=None, help="Random seed")
     return parser
 
 
 if __name__ == "__main__":
     parser = get_parser()
     args = parser.parse_args()
+
+    if args.seed is not None:
+        random.seed(args.seed)
+        np.random.seed(args.seed)
+        torch.manual_seed(args.seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(args.seed)
 
     # Validate input files
     assert os.path.exists(

@@ -1,0 +1,34 @@
+Found 3042 PDB files.
+
+Creating task: AHSP_design_10004_1
+Working Directory: /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10004_1
+PDB Path:          /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10004_1/AHSP_design_10004_1.pdb
+Log Path:          /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10004_1/out/AHSP_design_10004_1.log
+Found 3042 PDB files.
+Skipping AHSP_design_10004_1: Output directory already exists (assumed complete).
+
+Creating task: AHSP_design_10009_4
+Working Directory: /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10009_4
+PDB Path:          /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10009_4/AHSP_design_10009_4.pdb
+Log Path:          /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10009_4/out/AHSP_design_10009_4.log
+Found 3042 PDB files.
+Skipping AHSP_design_10004_1: Output directory already exists (assumed complete).
+Skipping AHSP_design_10009_4: Output directory already exists (assumed complete).
+
+Creating task: AHSP_design_10016_1
+Working Directory: /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10016_1
+PDB Path:          /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10016_1/AHSP_design_10016_1.pdb
+Log Path:          /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10016_1/out/AHSP_design_10016_1.log
+✅ 新 XML 文件保存到: update.xml
+👉 更新的 resnums: 1A-90A,1C-114C
+Found 3042 PDB files.
+Skipping AHSP_design_10004_1: Output directory already exists (assumed complete).
+Skipping AHSP_design_10009_4: Output directory already exists (assumed complete).
+Skipping AHSP_design_10016_1: Output directory already exists (assumed complete).
+
+Creating task: AHSP_design_10016_2
+Working Directory: /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10016_2
+PDB Path:          /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10016_2/AHSP_design_10016_2.pdb
+Log Path:          /cpfs01/projects-HDD/cfff-006de2cc6da4_HDD/xg_41806/PPIFlow/AHSP_design/iptm_filter_rst/AHSP_design_10016_2/out/AHSP_design_10016_2.log
+✅ 新 XML 文件保存到: update.xml
+👉 更新的 resnums: 1A-90A,1C-114C
