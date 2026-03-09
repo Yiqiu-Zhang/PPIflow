@@ -6,3 +6,8 @@ AF3Score*
 flowpacker-main/
 logs_train/
 *.ckpt
+*.zip
+rosetta*
+.out
+Miniconda*
+Miniconda3-latest-Linux-x86_64.sh
